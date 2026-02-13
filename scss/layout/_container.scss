@@ -1,0 +1,11 @@
+@import '../abstracts/variables';
+
+.container {
+    max-width: $breakpoint-xl;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+
+    @include mobile {
+        padding: 0 $spacing-sm;
+    }
+}

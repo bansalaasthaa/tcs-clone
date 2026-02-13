@@ -1,0 +1,202 @@
+[
+    {
+        "title": "TCS InQuiizitive: Watch Quiz videos of Students and QuizMaster",
+        "description": "TCS InQuizitive videos show how students performed in the quarter, semifinal, and national final rounds. Watch all the school quiz competition videos here.",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image.png"
+        }
+    },
+    {
+        "title": "TCS Systech Partner Serialization Solutions Life Sciences",
+        "description": "Systech International announces its partnership with TCS to supply the life sciences industry with an effective and economic means of implementing their serialization programs.",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image2.png"
+        }
+    },
+    {
+        "title": "TCS Efficient Cloud Operations with AWS cloud Solutions",
+        "description": "Power up your enterprise cloud journey and run a seamless cloud operations framework with TCS' AI-enabled cloud operations platform. Explore now.",
+        "category": "production",
+        "image": {
+            "src": "./assets/images/image3.png"
+        }
+    },
+    {
+        "title": "TCS interactive Life Sciences on MM&M Top 100 List",
+        "description": "Every year MM&M magazine ranks the top 100 pharmaceutical marketing companies by revenue. TCS interactive Life Sciences is honored to be named to that list.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image4.png"
+        }
+    },
+    {
+        "title": "The TCS Recipe for Corporate Social Responsibility (CSR) Success",
+        "description": "In a recent interview with Inside HR, Deborah Hadwen, CEO, TCS ANZ, discusses TCS' CSR approach, strategies and success in Australia",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image5.png"
+        }
+    },
+    {
+        "title": "TCS CMC Amalgation",
+        "description": "Approved Scheme of Amalgamation between Tata Consultancy Services Ltd. (TCS) and CMC Ltd. (CMC)",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image6.png"
+        }
+    },
+    {
+        "title": "TCS Corporate Governance | Board of Directors | Leadership team",
+        "description": "Learn more about TCS Corporate Governance policies. Meet our chairman N. Chandrasekaran, Board of Directors and browse through key Compliance Reports.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image7.png"
+        }
+    },
+    {
+        "title": "Everest group names TCS a leader in healthcare analytics service",
+        "description": "Everest group recognized TCS as a leader in healthcare analytics services for its data-driven decision-making capabilities and leveraging advanced analytics.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image8.png"
+        }
+    },
+    {
+        "title": "TCS Cloud Migration Services on Google Cloud for Secure Migration",
+        "description": "As businesses embark on application modernization and cloud transformation journeys, TCS' solution helps reduce migration timelines and unlock better value.",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image9.png"
+        }
+    },
+    {
+        "title": "TCS Recognized a Leader in Managed Multicloud Services",
+        "description": "Crediting its strengths in hybrid cloud strategy & enterprise automation, IDC has named TCS a leader in MarketScape Worldwide Managed Multicloud Services.",
+        "category": "production",
+        "image": {
+            "src": "./assets/images/image10.png"
+        }
+    },
+    {
+        "title": "TCS And GE Partner to Enable Healthcare Industry Transformation",
+        "description": "TCS announced that as a strategic partner of GE Healthcare and GE Digital (NYSE: GE), it will develop innovative digital solutions on the GE Health Cloud to deliver benefits to its customers across the healthcare industry.",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image11.png"
+        }
+    },
+    {
+        "title": "TCS InQuiizitive: Watch Quiz videos of Students and QuizMaster",
+        "description": "TCS InQuizitive videos show how students performed in the quarter, semifinal, and national final rounds. Watch all the school quiz competition videos here.",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image.png"
+        }
+    },
+    {
+        "title": "TCS Systech Partner Serialization Solutions Life Sciences",
+        "description": "Systech International announces its partnership with TCS to supply the life sciences industry with an effective and economic means of implementing their serialization programs.",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image2.png"
+        }
+    },
+    {
+        "title": "TCS Efficient Cloud Operations with AWS cloud Solutions",
+        "description": "Power up your enterprise cloud journey and run a seamless cloud operations framework with TCS' AI-enabled cloud operations platform. Explore now.",
+        "category": "production",
+        "image": {
+            "src": "./assets/images/image3.png"
+        }
+    },
+    {
+        "title": "TCS interactive Life Sciences on MM&M Top 100 List",
+        "description": "Every year MM&M magazine ranks the top 100 pharmaceutical marketing companies by revenue. TCS interactive Life Sciences is honored to be named to that list.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image4.png"
+        }
+    },
+    {
+        "title": "The TCS Recipe for Corporate Social Responsibility (CSR) Success",
+        "description": "In a recent interview with Inside HR, Deborah Hadwen, CEO, TCS ANZ, discusses TCS' CSR approach, strategies and success in Australia",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image5.png"
+        }
+    },
+    {
+        "title": "TCS CMC Amalgation",
+        "description": "Approved Scheme of Amalgamation between Tata Consultancy Services Ltd. (TCS) and CMC Ltd. (CMC)",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image6.png"
+        }
+    },
+    {
+        "title": "TCS Corporate Governance | Board of Directors | Leadership team",
+        "description": "Learn more about TCS Corporate Governance policies. Meet our chairman N. Chandrasekaran, Board of Directors and browse through key Compliance Reports.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image7.png"
+        }
+    },
+    {
+        "title": "Everest group names TCS a leader in healthcare analytics service",
+        "description": "Everest group recognized TCS as a leader in healthcare analytics services for its data-driven decision-making capabilities and leveraging advanced analytics.",
+        "category": "blog",
+        "image": {
+            "src": "./assets/images/image8.png"
+        }
+    },
+    {
+        "title": "TCS Cloud Migration Services on Google Cloud for Secure Migration",
+        "description": "As businesses embark on application modernization and cloud transformation journeys, TCS' solution helps reduce migration timelines and unlock better value.",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image9.png"
+        }
+    },
+    {
+        "title": "TCS Recognized a Leader in Managed Multicloud Services",
+        "description": "Crediting its strengths in hybrid cloud strategy & enterprise automation, IDC has named TCS a leader in MarketScape Worldwide Managed Multicloud Services.",
+        "category": "production",
+        "image": {
+            "src": "./assets/images/image10.png"
+        }
+    },
+    {
+        "title": "TCS And GE Partner to Enable Healthcare Industry Transformation",
+        "description": "TCS announced that as a strategic partner of GE Healthcare and GE Digital (NYSE: GE), it will develop innovative digital solutions on the GE Health Cloud to deliver benefits to its customers across the healthcare industry.",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image11.png"
+        }
+    },
+    {
+        "title": "TCS InQuiizitive: Watch Quiz videos of Students and QuizMaster",
+        "description": "TCS InQuizitive videos show how students performed in the quarter, semifinal, and national final rounds. Watch all the school quiz competition videos here.",
+        "category": "research",
+        "image": {
+            "src": "./assets/images/image.png"
+        }
+    },
+    {
+        "title": "TCS Systech Partner Serialization Solutions Life Sciences",
+        "description": "Systech International announces its partnership with TCS to supply the life sciences industry with an effective and economic means of implementing their serialization programs.",
+        "category": "news",
+        "image": {
+            "src": "./assets/images/image2.png"
+        }
+    },
+    {
+        "title": "TCS Efficient Cloud Operations with AWS cloud Solutions",
+        "description": "Power up your enterprise cloud journey and run a seamless cloud operations framework with TCS' AI-enabled cloud operations platform. Explore now.",
+        "category": "production",
+        "image": {
+            "src": "./assets/images/image3.png"
+        }
+    }
+]

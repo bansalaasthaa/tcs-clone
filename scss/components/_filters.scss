@@ -1,0 +1,57 @@
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+.filters {
+    padding: $spacing-sm 0;
+
+    &__list {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        max-width: $container-width;
+        height: 45px;
+        margin: 0 auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0 20px;
+
+        @include desktop {
+            justify-content: center;
+            gap: 100px;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__button {
+        padding: 0.5rem 2.8rem;
+        white-space: nowrap;
+        min-width: 120px;
+        border: 1px solid $color-text-light;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 400;
+        color: $color-text-main;
+        background: $color-transparent;
+        cursor: pointer;
+        @include transition-smooth;
+
+        &--active {
+            border-color: $color-text-main;
+            background-color: $color-text-main;
+            color: $color-black;
+            font-weight: 500;
+        }
+
+        &:hover {
+            border-color: $color-text-main;
+            background-color: $color-text-main;
+            color: $color-black;
+        }
+    }
+}

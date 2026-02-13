@@ -1,0 +1,116 @@
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+.search-overlay {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    width: 100%;
+    background-color: $color-surface;
+    z-index: 1001;
+    transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px $color-shadow;
+
+    &--active {
+        top: 0;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__container {
+        @include flex-between;
+        width: 100%;
+        max-width: $breakpoint-xl;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 80px;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__input-wrapper {
+        flex: 1;
+        max-width: 1085px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    &__icon-search {
+        width: 21px;
+        height: 21px;
+        opacity: 1;
+    }
+
+    &__input {
+        width: 100%;
+        background: $color-transparent;
+        border: none;
+        outline: none;
+        color: $color-text-main;
+        font-size: 1.5rem;
+        font-weight: 300;
+
+        &::placeholder {
+            color: $color-text-tertiary;
+            font-weight: 300;
+        }
+    }
+
+    &__close-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 42px;
+        cursor: pointer;
+        background: $color-transparent;
+        border: none;
+        @include transition-smooth;
+
+        &:hover {
+            opacity: 0.7;
+        }
+    }
+
+    &__icon-close {
+        width: 120px;
+        height: 42px;
+        display: block;
+        opacity: 1;
+    }
+
+    &__results {
+        width: 100%;
+        max-width: $breakpoint-xl;
+        margin: 0 auto;
+        max-height: 500px;
+        overflow-y: auto;
+        display: none;
+        padding: 10px 0 30px;
+
+        &--active {
+            display: block;
+        }
+    }
+
+    &__result-item {
+        padding: 10px 10px 2px;
+        font-size: 25px;
+        font-weight: 300;
+        color: $color-text-primary;
+        cursor: pointer;
+        @include transition-smooth;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &:hover {
+            background-color: $color-text-light;
+            color: $color-text-main;
+        }
+    }
+}

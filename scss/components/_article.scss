@@ -1,0 +1,139 @@
+@import '../abstracts/variables';
+@import '../abstracts/mixins';
+
+.article-list {
+    padding: 0;
+    margin-bottom: 0;
+
+    &__container {
+        max-width: $breakpoint-xl;
+        margin: 0 auto;
+    }
+
+    &__loader {
+        height: 1px;
+        width: 100%;
+
+        &--hidden {
+            display: none;
+        }
+    }
+}
+
+.picture {
+    display: flex;
+    width: $container-width;
+    max-width: 100%;
+    height: 160px;
+    margin: 0 auto 60px auto;
+    background-color: $color-transparent;
+    color: $color-text-main;
+    cursor: pointer;
+    overflow: hidden;
+    @include transition-smooth;
+    border-bottom: none;
+
+    &:last-child {
+        margin-bottom: 0px;
+    }
+
+    @include mobile {
+        flex-direction: row-reverse;
+        height: auto;
+        min-height: 140px;
+        padding: 20px 0;
+        margin-bottom: 0;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &--hidden {
+        display: none;
+    }
+
+    &__photo-column {
+        flex: 0 0 278.16px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+
+        @include mobile {
+            flex: 0 0 100px;
+            height: 100px;
+            margin-left: 20px;
+        }
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        @include transition-smooth;
+
+        &--loaded {
+            opacity: 1;
+        }
+    }
+
+    &__info-column {
+        flex: 1;
+        height: 100%;
+        padding: 0 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 12px;
+
+        @include mobile {
+            padding: 0;
+            justify-content: center;
+        }
+    }
+
+    &__title {
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: $color-text-primary;
+        margin: 0;
+
+        @include mobile {
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+    }
+
+    &__description {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.6;
+        color: $color-text-dimmed;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        @include mobile {
+            display: none;
+        }
+    }
+
+    &__category {
+        font-size: 14px;
+        color: $color-text-low;
+        text-transform: capitalize;
+        margin-top: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    &:hover {
+        background-color: $color-transparent;
+
+        .picture__title {
+            color: $color-text-main;
+        }
+    }
+}
