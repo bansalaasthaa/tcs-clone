@@ -136,8 +136,15 @@
 
   &__nav-list {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 1.8rem;
+    height: 100%;
+  }
+
+  &__nav-item {
+    display: flex;
+    align-items: center;
+    height: 100%;
   }
 
   &__nav-link {
@@ -154,10 +161,12 @@
       content: "";
       position: absolute;
       bottom: 0;
-      left: 0;
-      width: 0;
+      left: 50%;
+      width: 35px;
       height: 2px;
       background: $gradient-tcs;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
       @include transition-smooth;
     }
 
@@ -165,7 +174,7 @@
       color: $color-text-main;
 
       &::after {
-        width: 30px;
+        transform: translateX(-50%) scaleX(1);
       }
     }
   }
@@ -262,7 +271,7 @@
 
     &--open {
       span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
+        transform: translateY(9px) rotate(45deg);
       }
 
       span:nth-child(2) {
@@ -270,7 +279,7 @@
       }
 
       span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -6px);
+        transform: translateY(-9px) rotate(-45deg);
       }
     }
   }

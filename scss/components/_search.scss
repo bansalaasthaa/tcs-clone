@@ -6,7 +6,8 @@
     top: -120%;
     left: 0;
     width: 100%;
-    background-color: $color-surface;
+    background-color: rgba(30, 34, 34, 0.95);
+    backdrop-filter: blur(10px);
     z-index: 1001;
     transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 10px 30px $color-shadow;

@@ -11,11 +11,11 @@ const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
 const mobileMenuElement = document.getElementById('mobile-menu');
 const megaMenuSidebars = document.querySelectorAll('.mega-menu__sidebar');
 
-let allArticles = [];      
-let activeArticles = [];   
-let currentIndex = 0;      
-const batchSize = 3;       
-let intersectionObserver;  
+let allArticles = [];
+let activeArticles = [];
+let currentIndex = 0;
+const batchSize = 3;
+let intersectionObserver;
 
 async function init() {
     setupEventListeners();
@@ -26,7 +26,11 @@ async function init() {
 async function fetchData() {
     try {
         const response = await fetch('data.json');
-        allArticles = await response.json();
+        const rawData = await response.json();
+        allArticles = rawData.map((article, index) => ({
+            ...article,
+            id: `art-${index}`
+        }));
         activeArticles = allArticles;
 
         if (filterButtons.length > 0) {
@@ -58,7 +62,7 @@ function createCardMarkup(article) {
     `;
 }
 
-//infine scroll
+//infinite scroll
 function loadMoreArticles() {
     const nextBatch = activeArticles.slice(currentIndex, currentIndex + batchSize);
 
@@ -83,9 +87,19 @@ function refreshGallery() {
     loadMoreArticles();
 }
 
+function getCategoryFilteredArticles() {
+    const selected = Array.from(filterButtons)
+        .filter(btn => btn.classList.contains('filters__button--active') && btn.textContent.trim().toLowerCase() !== 'all')
+        .map(btn => btn.textContent.trim().toLowerCase());
+
+    if (selected.length === 0) return allArticles;
+    return allArticles.filter(card => selected.includes(card.category.toLowerCase()));
+}
+
 //search logic
 function renderSearchDropdown(query) {
-    const matches = allArticles.filter(a => a.title.toLowerCase().includes(query)).slice(0, 10);
+    const baseArticles = getCategoryFilteredArticles();
+    const matches = baseArticles.filter(a => a.title.toLowerCase().includes(query)).slice(0, 10);
 
     if (matches.length > 0) {
         searchResultsContainer.innerHTML = matches.map(article => `
@@ -102,6 +116,7 @@ function renderSearchDropdown(query) {
                 searchInput.value = item.textContent.trim();
                 activeArticles = allArticles.filter(a => a.id === articleId);
                 refreshGallery();
+                searchResultsContainer.classList.remove('search-overlay__results--active');
                 searchOverlay.classList.remove('search-overlay--active');
             });
         });
@@ -127,18 +142,34 @@ function setupEventListeners() {
             searchOverlay.classList.remove('search-overlay--active');
             searchInput.value = '';
             searchResultsContainer.classList.remove('search-overlay__results--active');
+
+            activeArticles = allArticles;
+            filterButtons.forEach(btn => btn.classList.remove('filters__button--active'));
+            if (filterButtons.length > 0) filterButtons[0].classList.add('filters__button--active');
+            refreshGallery();
         });
     }
 
     searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase();
+        const baseArticles = getCategoryFilteredArticles();
+
         if (query.length > 0) {
             renderSearchDropdown(query);
+
+            activeArticles = baseArticles.filter(a =>
+                a.title.toLowerCase().includes(query) ||
+                a.description.toLowerCase().includes(query)
+            );
+            refreshGallery();
         } else {
             searchResultsContainer.classList.remove('search-overlay__results--active');
+            activeArticles = baseArticles;
+            refreshGallery();
         }
     });
 
+    //filter
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
             const clickedText = button.textContent.trim().toLowerCase();
@@ -146,24 +177,80 @@ function setupEventListeners() {
             if (clickedText === 'all') {
                 filterButtons.forEach(btn => btn.classList.remove('filters__button--active'));
                 button.classList.add('filters__button--active');
-                activeArticles = allArticles;
             } else {
                 filterButtons[0].classList.remove('filters__button--active');
                 button.classList.toggle('filters__button--active');
 
-                const selected = Array.from(filterButtons)
-                    .filter(btn => btn.classList.contains('filters__button--active') && btn.textContent.trim().toLowerCase() !== 'all')
-                    .map(btn => btn.textContent.trim().toLowerCase());
+                const currentSelected = Array.from(filterButtons)
+                    .filter(btn => btn.classList.contains('filters__button--active') && btn.textContent.trim().toLowerCase() !== 'all');
 
-                if (selected.length === 4 || selected.length === 0) {
+                if (currentSelected.length === 4 || currentSelected.length === 0) {
                     filterButtons.forEach(btn => btn.classList.remove('filters__button--active'));
                     filterButtons[0].classList.add('filters__button--active');
-                    activeArticles = allArticles;
-                } else {
-                    activeArticles = allArticles.filter(card => selected.includes(card.category.toLowerCase()));
                 }
             }
+
+            const query = searchInput.value.toLowerCase();
+            const baseArticles = getCategoryFilteredArticles();
+
+            if (query.length > 0) {
+                activeArticles = baseArticles.filter(a =>
+                    a.title.toLowerCase().includes(query) ||
+                    a.description.toLowerCase().includes(query)
+                );
+                renderSearchDropdown(query);
+            } else {
+                activeArticles = baseArticles;
+            }
+
             refreshGallery();
+        });
+    });
+
+    const navItems = document.querySelectorAll('.header__nav-item');
+    let menuTimeout;
+    let enterTimeout;
+
+    navItems.forEach(item => {
+        const hasMega = item.querySelector('.mega-menu');
+        if (hasMega) {
+            item.addEventListener('mouseenter', () => {
+                clearTimeout(menuTimeout);
+                clearTimeout(enterTimeout);
+
+                enterTimeout = setTimeout(() => {
+                    if (!item.classList.contains('is-active')) {
+                        navItems.forEach(i => {
+                            if (i !== item) i.classList.remove('is-active');
+                        });
+                        item.classList.add('is-active');
+                    }
+                }, 150);
+            });
+
+            item.addEventListener('mouseleave', () => {
+                clearTimeout(enterTimeout);
+                menuTimeout = setTimeout(() => {
+                    item.classList.remove('is-active');
+                }, 500);
+            });
+        } else {
+            item.addEventListener('mouseenter', () => {
+                clearTimeout(menuTimeout);
+                clearTimeout(enterTimeout);
+
+                enterTimeout = setTimeout(() => {
+                    navItems.forEach(i => i.classList.remove('is-active'));
+                }, 150);
+            });
+        }
+    });
+
+    const megaMenus = document.querySelectorAll('.mega-menu');
+    megaMenus.forEach(menu => {
+        menu.addEventListener('mouseenter', () => {
+            clearTimeout(menuTimeout);
+            clearTimeout(enterTimeout);
         });
     });
 

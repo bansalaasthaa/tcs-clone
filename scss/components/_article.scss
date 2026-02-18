@@ -46,12 +46,8 @@
         border-bottom: 1px solid $color-border;
     }
 
-    &--hidden {
-        display: none;
-    }
-
     &__photo-column {
-        flex: 0 0 278.16px;
+        flex: 0 0 280px;
         height: 100%;
         display: flex;
         align-items: center;
